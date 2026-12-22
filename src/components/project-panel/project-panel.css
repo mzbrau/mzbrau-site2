@@ -1,0 +1,104 @@
+.panel-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(5, 4, 7, 0.46);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.28s ease;
+}
+
+.panel-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.project-panel[hidden] {
+  display: none;
+}
+
+.project-panel {
+  position: fixed;
+  z-index: 51;
+  top: 0;
+  right: 0;
+  width: min(34rem, 100%);
+  height: 100svh;
+  background: #110e14;
+  border-left: 1px solid var(--line);
+  transform: translateX(104%);
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  overflow: auto;
+  padding: 1.4rem 1.3rem 2rem;
+}
+
+.project-panel.is-open {
+  transform: none;
+}
+
+.project-panel header {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: start;
+}
+
+.project-panel h2 {
+  margin: 0.2rem 0 0;
+  font-size: 2.4rem;
+}
+
+.project-panel .close-panel {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.project-panel p,
+.project-panel li {
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.project-panel .shots {
+  display: grid;
+  gap: 0.75rem;
+  margin: 1.1rem 0;
+}
+
+.project-panel .shots img {
+  width: 100%;
+  border-radius: 0.7rem;
+  border: 1px solid var(--line);
+  background: #0a090c;
+  min-height: 8rem;
+  object-fit: cover;
+}
+
+.project-panel ul {
+  padding-left: 1.1rem;
+}
+
+.project-panel .panel-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 1.2rem;
+}
+
+body.panel-open .scene-pin {
+  filter: saturate(0.8) brightness(0.72);
+}
+
+@media (max-width: 860px) {
+  .project-panel {
+    width: 100%;
+    border-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-panel,
+  .panel-backdrop {
+    transition: none;
+  }
+}

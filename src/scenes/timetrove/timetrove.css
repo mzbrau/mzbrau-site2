@@ -1,0 +1,98 @@
+.scene--timetrove {
+  --scene-accent: #e0a04a;
+}
+
+.time-world {
+  background:
+    radial-gradient(ellipse at 70% 20%, rgba(224, 160, 74, 0.16), transparent 36%),
+    linear-gradient(#140e0a, #1a120c 48%, #0d0a08);
+}
+
+.clock {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(224, 160, 74, 0.45);
+  background:
+    radial-gradient(circle at 40% 35%, rgba(255, 226, 176, 0.16), rgba(20, 14, 10, 0.72));
+  box-shadow: inset 0 0 0 10px rgba(224, 160, 74, 0.05);
+}
+
+.clock::before,
+.clock::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  background: #f0d7a4;
+  transform-origin: bottom center;
+}
+
+.clock::before {
+  width: 2px;
+  height: 28%;
+  transform: translate(-50%, -100%) rotate(var(--hour, 20deg));
+}
+
+.clock::after {
+  width: 1.5px;
+  height: 38%;
+  background: #e0a04a;
+  transform: translate(-50%, -100%) rotate(var(--minute, 80deg));
+}
+
+.clock-a { width: min(28vw, 240px); height: min(28vw, 240px); left: 12%; top: 16%; --hour: 40deg; --minute: 140deg; }
+.clock-b { width: min(18vw, 150px); height: min(18vw, 150px); right: 16%; top: 14%; --hour: 120deg; --minute: 20deg; }
+.clock-c { width: min(14vw, 110px); height: min(14vw, 110px); right: 28%; top: 42%; --hour: 200deg; --minute: 300deg; }
+
+.time-ring {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: min(62vw, 640px);
+  height: min(62vw, 640px);
+  transform: translate(-50%, -50%);
+  border: 1px dashed rgba(224, 160, 74, 0.22);
+  border-radius: 50%;
+}
+
+.timeline-track {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 62%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(224, 160, 74, 0.7), transparent);
+}
+
+.time-bead {
+  position: absolute;
+  top: 62%;
+  width: 12px;
+  height: 12px;
+  margin-top: -5px;
+  border-radius: 50%;
+  background: #f0d7a4;
+  box-shadow: 0 0 0 6px rgba(224, 160, 74, 0.12);
+}
+
+.suspended {
+  position: absolute;
+  width: 18px;
+  height: 54px;
+  border: 1px solid rgba(224, 160, 74, 0.35);
+  background: rgba(224, 160, 74, 0.08);
+}
+
+.time-shadow {
+  position: absolute;
+  left: 20%;
+  bottom: 18%;
+  width: 46%;
+  height: 18%;
+  background: radial-gradient(ellipse, rgba(0, 0, 0, 0.45), transparent 70%);
+}
+
+@media (max-width: 860px) {
+  .clock-a { left: 6%; }
+  .clock-c { display: none; }
+}

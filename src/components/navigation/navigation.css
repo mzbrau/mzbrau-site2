@@ -1,0 +1,53 @@
+.scene-nav {
+  position: fixed;
+  z-index: 40;
+  right: 0.85rem;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.scene-nav a {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 1px solid rgba(244, 234, 215, 0.45);
+  background: transparent;
+  display: block;
+}
+
+.scene-nav a[aria-current="true"] {
+  background: var(--brass-bright);
+  border-color: var(--brass-bright);
+}
+
+.scene-nav .nav-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+.top-return {
+  position: fixed;
+  z-index: 40;
+  left: 1rem;
+  top: 1rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.top-return.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+@media (max-width: 860px) {
+  .scene-nav {
+    right: 0.55rem;
+  }
+}
