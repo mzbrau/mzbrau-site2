@@ -1,53 +1,59 @@
 .scene-nav {
   position: fixed;
-  z-index: 40;
-  right: 0.85rem;
-  top: 50%;
+  z-index: 10;
+  right: clamp(0.4rem, 1.4vw, 1.4rem);
+  top: 46%;
   transform: translateY(-50%);
   display: flex;
   flex-direction: column;
-  gap: 0.45rem;
 }
 
 .scene-nav a {
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
-  border: 1px solid rgba(244, 234, 215, 0.45);
-  background: transparent;
-  display: block;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  color: var(--ink);
+  text-decoration: none;
 }
 
-.scene-nav a[aria-current="true"] {
+.scene-nav a::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1px solid rgba(244, 234, 215, 0.6);
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.scene-nav a[aria-current="true"]::before {
   background: var(--brass-bright);
   border-color: var(--brass-bright);
+  transform: scale(1.25);
 }
 
 .scene-nav .nav-label {
   position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-}
-
-.top-return {
-  position: fixed;
-  z-index: 40;
-  left: 1rem;
-  top: 1rem;
+  right: 100%;
+  padding: 0.25rem 0.6rem;
+  border-radius: 4px;
+  background: rgba(8, 6, 9, 0.85);
+  font-size: 0.9rem;
+  white-space: nowrap;
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.25s ease;
+  transition: opacity 0.2s ease;
 }
 
-.top-return.is-visible {
+.scene-nav a:hover .nav-label,
+.scene-nav a:focus-visible .nav-label {
   opacity: 1;
-  pointer-events: auto;
 }
 
-@media (max-width: 860px) {
-  .scene-nav {
-    right: 0.55rem;
+@media (prefers-reduced-motion: reduce) {
+  .scene-nav a::before,
+  .scene-nav .nav-label {
+    transition: none;
   }
 }

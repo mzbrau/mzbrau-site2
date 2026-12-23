@@ -85,10 +85,6 @@
   margin-top: 1.2rem;
 }
 
-body.panel-open .scene-pin {
-  filter: saturate(0.8) brightness(0.72);
-}
-
 @media (max-width: 860px) {
   .project-panel {
     width: 100%;
